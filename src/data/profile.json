@@ -1,5 +1,8 @@
 {
-  "name": { "en": "Abdulrahman", "ar": "عبدالرحمن" },
+  "name": {
+    "en": "Abdulrahman",
+    "ar": "عبدالرحمن"
+  },
   "handle": "Eng Budzila",
   "github": "abdulrahman0000123",
   "links": {
@@ -9,73 +12,204 @@
     "behance": "https://www.behance.net/AbdulrahmanMunimx",
     "linktree": "https://linktr.ee/Dev.abdulrahman"
   },
-  "roles": ["AI Engineer", "Full Stack .NET", "System Admin", "Software Tester"],
+  "roles": [
+    "AI Engineer",
+    "Full Stack .NET",
+    "System Admin",
+    "Software Tester"
+  ],
   "timeline": [
     {
       "period": "2017 — 2022",
       "en": "Help Desk → Technical Support",
       "ar": "هيلب ديسك ← دعم فني",
-      "org": { "en": "Ministry of Health & Population", "ar": "وزارة الصحة والسكان" },
-      "note": { "en": "Five years of hands-on support, starting as a Help Desk Technician.", "ar": "خمس سنين دعم فني ميداني، بدأتها كفني هيلب ديسك." }
+      "org": {
+        "en": "Ministry of Health & Population",
+        "ar": "وزارة الصحة والسكان"
+      },
+      "note": {
+        "en": "Five years of hands-on support, starting as a Help Desk Technician.",
+        "ar": "خمس سنين دعم فني ميداني، بدأتها كفني هيلب ديسك."
+      }
     },
     {
       "period": "2019 — 2022",
       "en": "Graphic Designer & Art Director",
       "ar": "مصمم جرافيك ومدير فني",
-      "org": { "en": "Al-Daleel Company", "ar": "شركة الدليل" },
-      "note": { "en": "Brand identities, social media, and print — concept to final artwork. Where my eye for design comes from.", "ar": "هويات بصرية وسوشيال ميديا ومطبوعات من الفكرة للتصميم النهائي. من هنا جت حاسة التصميم." }
+      "org": {
+        "en": "Al-Daleel Company",
+        "ar": "شركة الدليل"
+      },
+      "note": {
+        "en": "Brand identities, social media, and print — concept to final artwork. Where my eye for design comes from.",
+        "ar": "هويات بصرية وسوشيال ميديا ومطبوعات من الفكرة للتصميم النهائي. من هنا جت حاسة التصميم."
+      }
     },
     {
       "period": "2022 — 2023",
       "en": "IT Specialist",
       "ar": "أخصائي تكنولوجيا المعلومات",
-      "org": { "en": "Egypt Healthcare Authority · Horus Specialist Hospital, Luxor", "ar": "هيئة الرعاية الصحية · مستشفى حورس التخصصي، الأقصر" },
-      "note": { "en": "Windows Server environments, Domain Controllers, and connecting devices across single and multi-network setups.", "ar": "بيئات Windows Server وDomain Controllers وربط الأجهزة عبر شبكات متعددة." }
+      "org": {
+        "en": "Egypt Healthcare Authority · Horus Specialist Hospital, Luxor",
+        "ar": "هيئة الرعاية الصحية · مستشفى حورس التخصصي، الأقصر"
+      },
+      "note": {
+        "en": "Windows Server environments, Domain Controllers, and connecting devices across single and multi-network setups.",
+        "ar": "بيئات Windows Server وDomain Controllers وربط الأجهزة عبر شبكات متعددة."
+      }
     },
     {
       "period": "2023 — 2024",
       "en": "System Administrator",
       "ar": "مسؤول نظم",
-      "org": { "en": "Egypt Healthcare Authority · Horus Hospital", "ar": "هيئة الرعاية الصحية · مستشفى حورس" },
-      "note": { "en": "Servers, Active Directory, GPO, DNS/DHCP, backup & disaster recovery, firewalls and network infrastructure — Windows and Linux.", "ar": "سيرفرات وActive Directory وGPO وDNS/DHCP ونسخ احتياطي وتعافي من الكوارث وفايروول وشبكات — Windows وLinux." }
+      "org": {
+        "en": "Egypt Healthcare Authority · Horus Hospital",
+        "ar": "هيئة الرعاية الصحية · مستشفى حورس"
+      },
+      "note": {
+        "en": "Servers, Active Directory, GPO, DNS/DHCP, backup & disaster recovery, firewalls and network infrastructure — Windows and Linux.",
+        "ar": "سيرفرات وActive Directory وGPO وDNS/DHCP ونسخ احتياطي وتعافي من الكوارث وفايروول وشبكات — Windows وLinux."
+      }
     },
     {
       "period": "2024 — 2025",
       "en": "Software Testing Trainee",
       "ar": "متدرب اختبار برمجيات",
-      "org": { "en": "Digital Egypt Pioneers Initiative (DEPI)", "ar": "مبادرة رواد مصر الرقمية (DEPI)" },
-      "note": { "en": "Manual testing, test cases, bug reports and QA practices on real project scenarios.", "ar": "اختبار يدوي وحالات اختبار وتقارير أخطاء وممارسات الجودة على سيناريوهات حقيقية." }
+      "org": {
+        "en": "Digital Egypt Pioneers Initiative (DEPI)",
+        "ar": "مبادرة رواد مصر الرقمية (DEPI)"
+      },
+      "note": {
+        "en": "Manual testing, test cases, bug reports and QA practices on real project scenarios.",
+        "ar": "اختبار يدوي وحالات اختبار وتقارير أخطاء وممارسات الجودة على سيناريوهات حقيقية."
+      }
     },
     {
       "period": "2025",
       "en": "Healthcare Licensing & Credentialing Specialist",
       "ar": "أخصائي ترخيص واعتماد صحي",
-      "org": { "en": "General Authority for Healthcare Accreditation and Regulation", "ar": "الهيئة العامة للاعتماد والرقابة الصحية" },
-      "note": { "en": "Reviewing and validating facility submissions, coding data and keeping records accurate and compliant.", "ar": "مراجعة بيانات المنشآت والتحقق منها وترميزها والحفاظ على دقتها وتوافقها مع المعايير." }
+      "org": {
+        "en": "General Authority for Healthcare Accreditation and Regulation",
+        "ar": "الهيئة العامة للاعتماد والرقابة الصحية"
+      },
+      "note": {
+        "en": "Reviewing and validating facility submissions, coding data and keeping records accurate and compliant.",
+        "ar": "مراجعة بيانات المنشآت والتحقق منها وترميزها والحفاظ على دقتها وتوافقها مع المعايير."
+      }
     },
     {
       "period": "2025 — 2026",
       "en": ".NET Backend Developer (Intern)",
       "ar": "مطور باك إند .NET (تدريب)",
-      "org": { "en": "Stepslearning", "ar": "Stepslearning" },
-      "note": { "en": "REST APIs with ASP.NET Core, Entity Framework Core and SQL Server.", "ar": "واجهات REST بـ ASP.NET Core وEntity Framework Core وSQL Server." }
+      "org": {
+        "en": "Stepslearning",
+        "ar": "Stepslearning"
+      },
+      "note": {
+        "en": "REST APIs with ASP.NET Core, Entity Framework Core and SQL Server.",
+        "ar": "واجهات REST بـ ASP.NET Core وEntity Framework Core وSQL Server."
+      }
     },
     {
       "period": "2025 — NOW",
       "en": "Applied AI Trainee",
       "ar": "متدرب ذكاء اصطناعي تطبيقي",
-      "org": { "en": "Digital Egypt Builders Initiative (DEBI)", "ar": "مبادرة بناة مصر الرقمية (DEBI)" },
-      "note": { "en": "Practical AI use cases, generative AI tools and professional AI workflows.", "ar": "حالات استخدام عملية للذكاء الاصطناعي وأدوات الـ Generative AI ومسارات عمل احترافية." },
+      "org": {
+        "en": "Digital Egypt Builders Initiative (DEBI)",
+        "ar": "مبادرة بناة مصر الرقمية (DEBI)"
+      },
+      "note": {
+        "en": "Practical AI use cases, generative AI tools and professional AI workflows.",
+        "ar": "حالات استخدام عملية للذكاء الاصطناعي وأدوات الـ Generative AI ومسارات عمل احترافية."
+      },
       "now": true
     },
     {
       "period": "2025 — NOW",
       "en": "Full Stack Engineer",
       "ar": "مهندس Full Stack",
-      "org": { "en": "General Authority for Healthcare Accreditation and Regulation", "ar": "الهيئة العامة للاعتماد والرقابة الصحية" },
-      "note": { "en": "Building secure, scalable web apps and high-performance APIs with .NET Framework and .NET Core for the authority's digital services.", "ar": "بناء تطبيقات ويب آمنة وقابلة للتوسع وواجهات API عالية الأداء بـ .NET Framework و.NET Core للخدمات الرقمية للهيئة." },
+      "org": {
+        "en": "General Authority for Healthcare Accreditation and Regulation",
+        "ar": "الهيئة العامة للاعتماد والرقابة الصحية"
+      },
+      "note": {
+        "en": "Building secure, scalable web apps and high-performance APIs with .NET Framework and .NET Core for the authority's digital services.",
+        "ar": "بناء تطبيقات ويب آمنة وقابلة للتوسع وواجهات API عالية الأداء بـ .NET Framework و.NET Core للخدمات الرقمية للهيئة."
+      },
       "now": true
     }
   ],
-  "skills": ["Python", "C# / .NET", "ASP.NET Core", "Entity Framework", "SQL Server", "TypeScript", "LLMs & Generative AI", "n8n", "Active Directory", "Windows Server & Linux", "Networking", "Backup & DR", "Software Testing", "Flutter", "Graphic Design"]
+  "skills": [
+    "Python",
+    "C# / .NET",
+    "ASP.NET Core",
+    "Entity Framework",
+    "SQL Server",
+    "TypeScript",
+    "LLMs & Generative AI",
+    "n8n",
+    "Active Directory",
+    "Windows Server & Linux",
+    "Networking",
+    "Backup & DR",
+    "Software Testing",
+    "Flutter",
+    "Graphic Design"
+  ],
+  "photo": {
+    "textSide": "left",
+    "position": "70% 25%"
+  },
+  "skillLayers": [
+    {
+      "en": "AI & automation",
+      "ar": "ذكاء اصطناعي وأتمتة",
+      "since": "2025",
+      "skills": [
+        "LLMs & Generative AI",
+        "Python",
+        "n8n"
+      ]
+    },
+    {
+      "en": "Backend & apps",
+      "ar": "باك إند وتطبيقات",
+      "since": "2025",
+      "skills": [
+        "C# / .NET",
+        "ASP.NET Core",
+        "Entity Framework",
+        "SQL Server",
+        "TypeScript",
+        "Flutter"
+      ]
+    },
+    {
+      "en": "Quality",
+      "ar": "الجودة",
+      "since": "2024",
+      "skills": [
+        "Software Testing"
+      ]
+    },
+    {
+      "en": "Infrastructure",
+      "ar": "البنية التحتية",
+      "since": "2017",
+      "skills": [
+        "Windows Server & Linux",
+        "Active Directory",
+        "Networking",
+        "Backup & DR"
+      ]
+    },
+    {
+      "en": "Design",
+      "ar": "التصميم",
+      "since": "2019",
+      "skills": [
+        "Graphic Design"
+      ]
+    }
+  ]
 }
