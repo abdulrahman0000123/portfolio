@@ -2,6 +2,8 @@
   "topic": "showcase",
   "include": ["ChocoCelia", "Sadaqa-Aby", "Sadaqah-Platform", "Meshwar-App", "E-Commerce-Flask"],
   "exclude": ["abdulrahman0000123", "skills-introduction-to-github", "n8n-mqy8orl3", "n8n-on-Render"],
+  "contributedInclude": [],
+  "contributedExclude": [],
   "overrides": {
     "ChocoCelia": {
       "homepage": "https://choco-celia2.vercel.app",
