@@ -56,6 +56,7 @@ const shape = (r, role) => {
 
 // ---- stack detection -------------------------------------------------------
 const NOISE = new Set(['HTML', 'CSS', 'SCSS', 'Less', 'Dockerfile', 'Batchfile', 'PowerShell', 'Shell', 'Makefile', 'Procfile']);
+const LABELS = { TSQL: 'T-SQL', PLpgSQL: 'PostgreSQL', PLSQL: 'PL/SQL' };
 const FRAMEWORKS = [
   ['next', 'Next.js'], ['react', 'React'], ['vue', 'Vue'], ['@angular/core', 'Angular'], ['svelte', 'Svelte'],
   ['tailwindcss', 'Tailwind'], ['express', 'Express'], ['@nestjs/core', 'NestJS'],
@@ -65,7 +66,8 @@ async function detectStack(full) {
   const out = new Set();
   try {
     const langs = await gh(`/repos/${full}/languages`);
-    Object.entries(langs).sort((a, b) => b[1] - a[1]).map(([l]) => l).filter((l) => !NOISE.has(l)).slice(0, 3).forEach((l) => out.add(l));
+    Object.entries(langs).sort((a, b) => b[1] - a[1]).map(([l]) => l).filter((l) => !NOISE.has(l)).slice(0, 3)
+      .forEach((l) => out.add(LABELS[l] || l));
     if (out.has('C#')) out.add('.NET');
   } catch {}
   try {
@@ -178,7 +180,9 @@ if (collab) collab.forEach(add);
 else previous.filter((p) => p.src === 'collab').forEach(add); // token missing/expired -> keep last known cards
 
 projects.push(...(config.extra || []));
-projects.sort((a, b) => new Date(b.pushedAt || 0) - new Date(a.pushedAt || 0));
+projects.sort((a, b) =>
+  (a.fullName === 'group:more') - (b.fullName === 'group:more') || // "more private projects" always last
+  new Date(b.pushedAt || 0) - new Date(a.pushedAt || 0));
 
 await mkdir('src/data', { recursive: true });
 await writeFile(OUT, JSON.stringify({ updatedAt: new Date().toISOString(), projects }, null, 2));
