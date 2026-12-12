@@ -1,6 +1,99 @@
 {
-  "updatedAt": "2026-12-12T06:16:22.151Z",
+  "updatedAt": "2026-12-12T06:19:35.630Z",
   "projects": [
+    {
+      "name": "kpi",
+      "fullName": "group:kpi",
+      "title": {
+        "en": "Healthcare KPI Dashboard",
+        "ar": "لوحة مؤشرات أداء للمنظومة الصحية"
+      },
+      "description": "",
+      "desc": {
+        "en": "Frontend and backend for a KPI dashboard supporting healthcare accreditation work.",
+        "ar": "واجهة وخلفية لوحة مؤشرات أداء تدعم أعمال الاعتماد الصحي."
+      },
+      "url": "",
+      "homepage": "",
+      "language": "",
+      "topics": [],
+      "stars": 0,
+      "pushedAt": "2026-12-10T12:07:14Z",
+      "role": "contributor",
+      "private": true,
+      "count": 4,
+      "stack": [
+        "TypeScript",
+        "JavaScript",
+        "React",
+        "Tailwind",
+        "C#",
+        ".NET"
+      ],
+      "src": "collab"
+    },
+    {
+      "name": "equipment",
+      "fullName": "group:equipment",
+      "title": {
+        "en": "Equipment Management System",
+        "ar": "نظام إدارة الأجهزة والمعدات"
+      },
+      "description": "",
+      "desc": {
+        "en": "Frontend and backend for managing medical equipment records.",
+        "ar": "واجهة وخلفية لإدارة سجلات الأجهزة والمعدات الطبية."
+      },
+      "url": "",
+      "homepage": "",
+      "language": "",
+      "topics": [],
+      "stars": 0,
+      "pushedAt": "2026-12-08T17:17:06Z",
+      "role": "contributor",
+      "private": true,
+      "count": 2,
+      "stack": [
+        "TypeScript",
+        "JavaScript",
+        "TSQL",
+        "C#",
+        "PLpgSQL",
+        ".NET"
+      ],
+      "src": "collab"
+    },
+    {
+      "name": "portal",
+      "fullName": "group:portal",
+      "title": {
+        "en": "Authority Web Portal",
+        "ar": "بوابة ويب للهيئة"
+      },
+      "description": "",
+      "desc": {
+        "en": "Web portal frontend and backend for the authority's digital services.",
+        "ar": "بوابة ويب (واجهة وخلفية) للخدمات الرقمية للهيئة."
+      },
+      "url": "",
+      "homepage": "",
+      "language": "",
+      "topics": [],
+      "stars": 0,
+      "pushedAt": "2026-11-22T17:16:14Z",
+      "role": "contributor",
+      "private": true,
+      "count": 3,
+      "stack": [
+        "C#",
+        "TSQL",
+        "TypeScript",
+        ".NET",
+        "JavaScript",
+        "Next.js"
+      ],
+      "src": "collab"
+    },
     {
       "name": "ChocoCelia",
       "fullName": "abdulrahman0000123/ChocoCelia",
@@ -65,6 +158,32 @@
       "pushedAt": "2026-02-10T09:00:02Z",
       "role": "owner",
       "private": false
+    },
+    {
+      "name": "more",
+      "fullName": "group:more",
+      "title": {
+        "en": "More private projects",
+        "ar": "مشاريع خاصة أخرى"
+      },
+      "description": "",
+      "desc": {
+        "en": "Contributing to additional private repositories.",
+        "ar": "مساهمة في مستودعات خاصة إضافية."
+      },
+      "url": "",
+      "homepage": "",
+      "language": "",
+      "topics": [],
+      "stars": 0,
+      "pushedAt": "2025-11-18T10:59:52Z",
+      "role": "contributor",
+      "private": true,
+      "count": 2,
+      "stack": [
+        "C"
+      ],
+      "src": "collab"
     },
     {
       "name": "E-Commerce-Flask",
