@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T05:45:51.654Z",
+  "updatedAt": "2026-12-12T06:16:22.151Z",
   "projects": [
     {
       "name": "ChocoCelia",
@@ -15,7 +15,8 @@
       "topics": [],
       "stars": 0,
       "pushedAt": "2026-10-13T12:11:33Z",
-      "role": "owner"
+      "role": "owner",
+      "private": false
     },
     {
       "name": "Sadaqa-Aby",
@@ -31,7 +32,8 @@
       "topics": [],
       "stars": 0,
       "pushedAt": "2026-05-22T09:31:31Z",
-      "role": "owner"
+      "role": "owner",
+      "private": false
     },
     {
       "name": "Sadaqah-Platform",
@@ -44,7 +46,8 @@
       "topics": [],
       "stars": 0,
       "pushedAt": "2026-02-27T07:29:13Z",
-      "role": "owner"
+      "role": "owner",
+      "private": false
     },
     {
       "name": "Meshwar-App",
@@ -60,7 +63,8 @@
       "topics": [],
       "stars": 0,
       "pushedAt": "2026-02-10T09:00:02Z",
-      "role": "owner"
+      "role": "owner",
+      "private": false
     },
     {
       "name": "E-Commerce-Flask",
@@ -76,7 +80,8 @@
       "topics": [],
       "stars": 0,
       "pushedAt": "2025-04-28T08:15:40Z",
-      "role": "owner"
+      "role": "owner",
+      "private": false
     }
   ]
 }
