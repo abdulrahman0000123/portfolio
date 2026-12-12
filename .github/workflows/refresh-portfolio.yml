@@ -1,7 +1,7 @@
 name: Refresh portfolio
 
-# Rebuilds the site so new / updated repos show up automatically.
-# Requires repo secret VERCEL_DEPLOY_HOOK (Vercel -> Project -> Settings -> Git -> Deploy Hooks).
+# Hourly (and on demand) re-collect projects from GitHub and commit src/data/projects.json.
+# The commit triggers Vercel's Git integration, so no deploy hook / secret is needed.
 # Optional repo secret PORTFOLIO_GH_TOKEN (read-only PAT) to include private repos / org contributions.
 on:
   schedule:
@@ -9,8 +9,9 @@ on:
   workflow_dispatch:
   repository_dispatch:
     types: [project-changed]
-  push:
-    branches: [main]
+
+permissions:
+  contents: write
 
 jobs:
   refresh:
@@ -22,7 +23,14 @@ jobs:
       - run: node scripts/fetch-projects.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.PORTFOLIO_GH_TOKEN || github.token }}
-      - name: Trigger Vercel deploy
-        run: curl -fsS -X POST "$HOOK"
-        env:
-          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+      - name: Commit if projects changed
+        run: |
+          # ignore the updatedAt timestamp so we only deploy on real changes
+          if git diff --quiet -I'"updatedAt"' -- src/data/projects.json; then
+            echo "No project changes"; exit 0
+          fi
+          git config user.name "portfolio-bot"
+          git config user.email "portfolio-bot@users.noreply.github.com"
+          git add src/data/projects.json
+          git commit -m "chore: refresh projects from GitHub"
+          git push
