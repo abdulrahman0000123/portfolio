@@ -64,9 +64,9 @@ const year = new Date().getFullYear();
       <h2><Bi en="The path" ar="المسار" /></h2>
       <ol class="timeline">
         {profile.timeline.map((t, i) => (
-          <li class={i === profile.timeline.length - 1 ? 'now' : ''}>
+          <li class={t.now ? 'now' : ''}>
             <span class="dot" aria-hidden="true"></span>
-            <p class="mono period">{t.period === 'TODO' ? '···' : t.period}</p>
+            <p class="mono period">{t.period}</p>
             <h3><Bi en={t.en} ar={t.ar} /></h3>
             <p class="org"><Bi en={t.org.en} ar={t.org.ar} /></p>
             <p class="note"><Bi en={t.note.en} ar={t.note.ar} /></p>
@@ -86,7 +86,7 @@ const year = new Date().getFullYear();
               {p.language && <span class="mono lang">{p.language}</span>}
             </div>
             <h3>{p.name}</h3>
-            <p>{p.description || (<Bi en="Project details coming soon." ar="تفاصيل المشروع قريبًا." />)}</p>
+            <p>{p.desc ? <Bi en={p.desc.en} ar={p.desc.ar} /> : p.description || (<Bi en="Project details coming soon." ar="تفاصيل المشروع قريبًا." />)}</p>
             <div class="links">
               <a href={p.url} rel="noopener">GitHub ↗</a>
               {p.homepage && <a href={p.homepage} rel="noopener">Live ↗</a>}
@@ -107,6 +107,7 @@ const year = new Date().getFullYear();
         <a class="btn primary" href={profile.links.whatsapp} rel="noopener">WhatsApp</a>
         <a class="btn" href={profile.links.linkedin} rel="noopener">LinkedIn</a>
         <a class="btn" href={profile.links.github} rel="noopener">GitHub</a>
+        <a class="btn" href={profile.links.behance} rel="noopener">Behance</a>
       </div>
     </section>
   </main>

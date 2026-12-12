@@ -1,6 +1,22 @@
 {
   "topic": "showcase",
-  "include": ["ChocoCelia", "Sadaqah-Platform", "Meshwar-App", "E-Commerce-Flask"],
+  "include": ["ChocoCelia", "Sadaqa-Aby", "Sadaqah-Platform", "Meshwar-App", "E-Commerce-Flask"],
   "exclude": ["abdulrahman0000123", "skills-introduction-to-github", "n8n-mqy8orl3", "n8n-on-Render"],
+  "overrides": {
+    "ChocoCelia": {
+      "homepage": "https://choco-celia2.vercel.app",
+      "desc": { "en": "Handmade chocolate store with a bilingual storefront and an admin panel for orders.", "ar": "متجر شوكولاتة مصنوعة يدويًا بواجهة ثنائية اللغة ولوحة تحكم للطلبات." }
+    },
+    "Sadaqa-Aby": {
+      "homepage": "https://sadaqah-plum.vercel.app",
+      "desc": { "en": "Arabic Sadaqah Jariyah (ongoing charity) web app.", "ar": "تطبيق ويب عربي لـ «صدقة جارية»." }
+    },
+    "Meshwar-App": {
+      "desc": { "en": "Mobile app built with Flutter.", "ar": "تطبيق موبايل مبني بـ Flutter." }
+    },
+    "E-Commerce-Flask": {
+      "desc": { "en": "E-commerce web app built with Flask.", "ar": "تطبيق تجارة إلكترونية مبني بـ Flask." }
+    }
+  },
   "extra": []
 }

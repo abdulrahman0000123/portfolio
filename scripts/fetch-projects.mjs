@@ -22,18 +22,22 @@ async function gh(path) {
   return res.json();
 }
 
-const shape = (r, role) => ({
-  name: r.name,
-  fullName: r.full_name,
-  description: r.description || '',
-  url: r.html_url,
-  homepage: r.homepage || '',
-  language: r.language || '',
-  topics: r.topics || [],
-  stars: r.stargazers_count || 0,
-  pushedAt: r.pushed_at,
-  role,
-});
+const shape = (r, role) => {
+  const o = (config.overrides || {})[r.name] || {};
+  return {
+    name: r.name,
+    fullName: r.full_name,
+    description: r.description || '',
+    desc: o.desc || null, // optional bilingual {en, ar} from projects.config.json
+    url: r.html_url,
+    homepage: o.homepage || r.homepage || '',
+    language: r.language || '',
+    topics: r.topics || [],
+    stars: r.stargazers_count || 0,
+    pushedAt: r.pushed_at,
+    role,
+  };
+};
 
 let projects = [];
 try {
