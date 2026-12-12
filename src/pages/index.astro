@@ -89,10 +89,11 @@ const year = new Date().getFullYear();
               <span class={`tag ${p.role}`}>{p.role === 'owner' ? <Bi en="Owner" ar="صاحب المشروع" /> : <Bi en="Contributor" ar="مساهم" />}</span>
               {p.language && <span class="mono lang">{p.language}</span>}
             </div>
-            <h3>{p.name}</h3>
+            <h3>{p.title ? <Bi en={p.title.en} ar={p.title.ar} /> : p.name}</h3>
             <p>{p.desc ? <Bi en={p.desc.en} ar={p.desc.ar} /> : p.description || (<Bi en="Project details coming soon." ar="تفاصيل المشروع قريبًا." />)}</p>
+            {p.stack && p.stack.length > 0 && <ul class="stack mono">{p.stack.map((s) => <li>{s}</li>)}</ul>}
             <div class="links">
-              {p.url ? <a href={p.url} rel="noopener">GitHub ↗</a> : <span class="mono lang"><Bi en="Private repo" ar="ريبو خاص" /></span>}
+              {p.url ? <a href={p.url} rel="noopener">GitHub ↗</a> : <span class="mono lang"><Bi en={p.count > 1 ? `Private · ${p.count} repos` : 'Private repo'} ar={p.count > 1 ? `خاص · ${p.count} ريبوهات` : 'ريبو خاص'} /></span>}
               {p.homepage && <a href={p.homepage} rel="noopener">Live ↗</a>}
             </div>
           </article>
@@ -206,6 +207,8 @@ const year = new Date().getFullYear();
     .tag{padding:2px 10px;border-radius:999px;border:1px solid var(--cyan);color:var(--cyan)}
     .tag.owner{border-color:var(--green);color:var(--green)}
     .lang{color:var(--mute)}
+    .stack{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:4px 0 6px}
+    .stack li{font-size:11px;padding:2px 8px;border-radius:6px;border:1px solid var(--line);color:var(--mute);direction:ltr;unicode-bidi:isolate}
     .links{display:flex;gap:16px;font-size:14px}
     .links a{color:var(--green);text-decoration:none;cursor:pointer}
     .links a:hover{text-decoration:underline}

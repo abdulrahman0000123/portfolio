@@ -2,8 +2,30 @@
   "topic": "showcase",
   "include": ["ChocoCelia", "Sadaqa-Aby", "Sadaqah-Platform", "Meshwar-App", "E-Commerce-Flask"],
   "exclude": ["abdulrahman0000123", "skills-introduction-to-github", "n8n-mqy8orl3", "n8n-on-Render"],
-  "contributedInclude": [],
-  "contributedExclude": [],
+  "contributed": {
+    "hide": ["tr-wa2el/HIS-MINI", "SamaaAboDiab/tawazon-clinic-platform"],
+    "showMore": true,
+    "groups": [
+      {
+        "id": "kpi",
+        "match": ["kpi"],
+        "title": { "en": "Healthcare KPI Dashboard", "ar": "لوحة مؤشرات أداء للمنظومة الصحية" },
+        "desc": { "en": "Frontend and backend for a KPI dashboard supporting healthcare accreditation work.", "ar": "واجهة وخلفية لوحة مؤشرات أداء تدعم أعمال الاعتماد الصحي." }
+      },
+      {
+        "id": "equipment",
+        "match": ["equipment"],
+        "title": { "en": "Equipment Management System", "ar": "نظام إدارة الأجهزة والمعدات" },
+        "desc": { "en": "Frontend and backend for managing medical equipment records.", "ar": "واجهة وخلفية لإدارة سجلات الأجهزة والمعدات الطبية." }
+      },
+      {
+        "id": "portal",
+        "match": ["gahar_web"],
+        "title": { "en": "Authority Web Portal", "ar": "بوابة ويب للهيئة" },
+        "desc": { "en": "Web portal frontend and backend for the authority's digital services.", "ar": "بوابة ويب (واجهة وخلفية) للخدمات الرقمية للهيئة." }
+      }
+    ]
+  },
   "overrides": {
     "ChocoCelia": {
       "homepage": "https://choco-celia2.vercel.app",
