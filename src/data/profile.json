@@ -1,0 +1,36 @@
+{
+  "name": { "en": "Abdulrahman", "ar": "عبدالرحمن" },
+  "handle": "Eng Budzila",
+  "github": "abdulrahman0000123",
+  "links": {
+    "github": "https://github.com/abdulrahman0000123",
+    "linkedin": "https://www.linkedin.com/in/abdulrahmanmunimx",
+    "whatsapp": "https://wa.me/201155580656",
+    "linktree": "https://linktr.ee/Dev.abdulrahman"
+  },
+  "roles": ["AI Engineer", "System Admin", ".NET Backend", "Software Tester"],
+  "timeline": [
+    {
+      "en": "IT Specialist",
+      "ar": "أخصائي تكنولوجيا المعلومات",
+      "org": { "en": "Egypt Healthcare Authority", "ar": "هيئة الرعاية الصحية المصرية" },
+      "period": "TODO",
+      "note": { "en": "Hardware, networks and users support across healthcare facilities.", "ar": "دعم الأجهزة والشبكات والمستخدمين داخل المنشآت الصحية." }
+    },
+    {
+      "en": "System Administrator",
+      "ar": "مسؤول نظم",
+      "org": { "en": "Egypt Healthcare Authority", "ar": "هيئة الرعاية الصحية المصرية" },
+      "period": "TODO",
+      "note": { "en": "Owning servers, systems and uptime. (placeholder — to be replaced from LinkedIn)", "ar": "مسؤول عن السيرفرات والأنظمة والاستقرار. (مؤقت — يُستبدل من LinkedIn)" }
+    },
+    {
+      "en": "AI Engineer",
+      "ar": "مهندس ذكاء اصطناعي",
+      "org": { "en": "Now", "ar": "حاليًا" },
+      "period": "NOW",
+      "note": { "en": "Building AI-powered products and automations.", "ar": "بناء منتجات وأتمتة مدعومة بالذكاء الاصطناعي." }
+    }
+  ],
+  "skills": ["Python", "C# / .NET", "TypeScript", "LLMs & Agents", "RAG", "n8n", "Linux & Windows Server", "Networking", "SQL", "Flutter", "Software Testing"]
+}

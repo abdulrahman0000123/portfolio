@@ -1,0 +1,217 @@
+---
+import Bi from '../components/Bi.astro';
+import profile from '../data/profile.json';
+import data from '../data/projects.json';
+const { projects, updatedAt } = data;
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Abdulrahman — AI Engineer · System Admin</title>
+  <meta name="description" content="AI Engineer and System Administrator from Egypt, building AI products on top of solid infrastructure." />
+  <meta name="theme-color" content="#0F172A" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Arabic:wght@400;600;800&display=swap" rel="stylesheet" />
+  <script is:inline>
+    (function () {
+      var s = localStorage.getItem('lang');
+      var l = s || ((navigator.language || '').startsWith('ar') ? 'ar' : 'en');
+      document.documentElement.lang = l;
+      document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+    })();
+  </script>
+</head>
+<body>
+  <canvas id="net" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="Home"><svg viewBox="0 0 64 24" width="40" height="15" aria-hidden="true"><path d="M2 14h10l4-10 6 18 5-13 3 5h12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{profile.handle}</span></a>
+    <nav aria-label="Primary">
+      <a href="#path"><Bi en="Path" ar="المسار" /></a>
+      <a href="#work"><Bi en="Work" ar="الأعمال" /></a>
+      <a href="#skills"><Bi en="Skills" ar="المهارات" /></a>
+      <a href="#contact"><Bi en="Contact" ar="تواصل" /></a>
+      <button id="lang" type="button" aria-label="Switch language"><span class="l-en">عربي</span><span class="l-ar">EN</span></button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow mono"><Bi en="// from infrastructure to intelligence" ar="// من البنية التحتية إلى الذكاء" /></p>
+      <h1>
+        <span class="l-en">I build <em>AI</em> that runs on infrastructure I understand.</span>
+        <span class="l-ar">أبني <em>ذكاءً اصطناعيًا</em> فوق بنية تحتية أفهمها.</span>
+      </h1>
+      <p class="lead">
+        <Bi
+          en="AI Engineer and former System Admin in Egypt's healthcare sector. .NET backend, testing mindset, production reliability."
+          ar="مهندس ذكاء اصطناعي ومسؤول نظم سابق في قطاع الرعاية الصحية في مصر. باك إند .NET وعقلية اختبار وموثوقية في الإنتاج."
+        />
+      </p>
+      <ul class="roles mono">{profile.roles.map((r) => <li>{r}</li>)}</ul>
+      <div class="cta">
+        <a class="btn primary" href="#work"><Bi en="See the work" ar="شوف الأعمال" /></a>
+        <a class="btn" href={profile.links.whatsapp} rel="noopener"><Bi en="WhatsApp me" ar="كلمني واتساب" /></a>
+      </div>
+    </section>
+
+    <section id="path" class="block">
+      <h2><Bi en="The path" ar="المسار" /></h2>
+      <ol class="timeline">
+        {profile.timeline.map((t, i) => (
+          <li class={i === profile.timeline.length - 1 ? 'now' : ''}>
+            <span class="dot" aria-hidden="true"></span>
+            <p class="mono period">{t.period === 'TODO' ? '···' : t.period}</p>
+            <h3><Bi en={t.en} ar={t.ar} /></h3>
+            <p class="org"><Bi en={t.org.en} ar={t.org.ar} /></p>
+            <p class="note"><Bi en={t.note.en} ar={t.note.ar} /></p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section id="work" class="block">
+      <h2><Bi en="Selected work" ar="أعمال مختارة" /></h2>
+      <p class="sub mono"><Bi en={`auto-updated from GitHub · ${updatedAt.slice(0, 10)}`} ar={`يتحدث تلقائيًا من GitHub · ${updatedAt.slice(0, 10)}`} /></p>
+      <div class="grid">
+        {projects.map((p) => (
+          <article class="card">
+            <div class="card-top">
+              <span class={`tag ${p.role}`}>{p.role === 'owner' ? <Bi en="Owner" ar="صاحب المشروع" /> : <Bi en="Contributor" ar="مساهم" />}</span>
+              {p.language && <span class="mono lang">{p.language}</span>}
+            </div>
+            <h3>{p.name}</h3>
+            <p>{p.description || (<Bi en="Project details coming soon." ar="تفاصيل المشروع قريبًا." />)}</p>
+            <div class="links">
+              <a href={p.url} rel="noopener">GitHub ↗</a>
+              {p.homepage && <a href={p.homepage} rel="noopener">Live ↗</a>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="skills" class="block">
+      <h2><Bi en="Toolbox" ar="الأدوات" /></h2>
+      <ul class="chips mono">{profile.skills.map((s) => <li>{s}</li>)}</ul>
+    </section>
+
+    <section id="contact" class="block contact">
+      <h2><Bi en="Let's build something." ar="خلّينا نبني حاجة." /></h2>
+      <div class="cta">
+        <a class="btn primary" href={profile.links.whatsapp} rel="noopener">WhatsApp</a>
+        <a class="btn" href={profile.links.linkedin} rel="noopener">LinkedIn</a>
+        <a class="btn" href={profile.links.github} rel="noopener">GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer><span class="mono">© {year} {profile.handle}</span></footer>
+
+  <style is:global>
+    :root { --bg:#0F172A; --panel:#1E293B; --line:#334155; --text:#F8FAFC; --mute:#94A3B8; --green:#22C55E; --cyan:#22D3EE; }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.7 'Noto Sans Arabic','Space Grotesk',system-ui,sans-serif;overflow-x:hidden}
+    html[lang=en] .l-ar,html[lang=ar] .l-en{display:none}
+    .mono{font-family:'JetBrains Mono',monospace}
+    .roles li,.chips li,.lang,.brand span,.links a{direction:ltr;unicode-bidi:isolate}
+    #net{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.55;pointer-events:none}
+    main,.nav,footer{position:relative;z-index:1}
+    a{color:inherit}
+    :focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+    .nav{display:flex;justify-content:space-between;align-items:center;padding:18px clamp(20px,5vw,64px);position:sticky;top:0;background:rgba(15,23,42,.8);backdrop-filter:blur(10px);border-bottom:1px solid rgba(51,65,85,.6);z-index:5}
+    .nav nav{display:flex;gap:22px;align-items:center}
+    .nav nav a{text-decoration:none;color:var(--mute);transition:color .2s;cursor:pointer}
+    .nav nav a:hover{color:var(--text)}
+    .brand{display:flex;gap:10px;align-items:center;color:var(--green);font-weight:700;text-decoration:none;font-family:'Space Grotesk',sans-serif}
+    #lang{cursor:pointer;background:transparent;border:1px solid var(--line);color:var(--text);padding:6px 14px;border-radius:999px;font:inherit;font-size:14px;transition:border-color .2s}
+    #lang:hover{border-color:var(--green)}
+    section{padding:0 clamp(20px,5vw,64px)}
+    .hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;max-width:1100px;margin-inline:auto}
+    .eyebrow{color:var(--green);font-size:14px;margin:0 0 18px}
+    h1{font:700 clamp(36px,6.4vw,76px)/1.12 'Space Grotesk','Noto Sans Arabic',sans-serif;margin:0 0 24px;letter-spacing:-.02em}
+    html[lang=ar] h1{font-family:'Noto Sans Arabic',sans-serif;font-weight:800;line-height:1.35;letter-spacing:0}
+    h1 em{font-style:normal;color:var(--green);text-shadow:0 0 32px rgba(34,197,94,.45)}
+    .lead{color:var(--mute);max-width:620px;font-size:19px;margin:0 0 24px}
+    .roles{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0 0 32px}
+    .roles li,.chips li{border:1px solid var(--line);background:rgba(30,41,59,.7);padding:6px 14px;border-radius:8px;font-size:14px}
+    .cta{display:flex;gap:14px;flex-wrap:wrap}
+    .btn{cursor:pointer;display:inline-block;padding:12px 26px;border-radius:10px;border:1px solid var(--line);text-decoration:none;font-weight:600;transition:transform .2s,border-color .2s,box-shadow .2s}
+    .btn:hover{transform:translateY(-2px);border-color:var(--green)}
+    .btn.primary{background:var(--green);color:#052e16;border-color:var(--green)}
+    .btn.primary:hover{box-shadow:0 8px 30px rgba(34,197,94,.35)}
+    .block{max-width:1100px;margin:0 auto;padding-block:84px}
+    h2{font:700 clamp(28px,4vw,44px)/1.2 'Space Grotesk','Noto Sans Arabic',sans-serif;margin:0 0 12px}
+    .sub{color:var(--mute);font-size:13px;margin:0 0 32px}
+    .timeline{list-style:none;margin:36px 0 0;padding:0;border-inline-start:2px solid var(--line)}
+    .timeline li{position:relative;padding:0 0 38px 0;padding-inline-start:34px}
+    .timeline .dot{position:absolute;inset-inline-start:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--cyan)}
+    .timeline .now .dot{background:var(--green);border-color:var(--green);box-shadow:0 0 0 6px rgba(34,197,94,.2);animation:pulse 2s infinite}
+    .timeline h3{margin:2px 0;font-size:24px}
+    .period{color:var(--cyan);font-size:13px;margin:0}
+    .org{color:var(--green);margin:0}
+    .note{color:var(--mute);margin:6px 0 0;max-width:560px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px;transition:transform .25s,border-color .25s,box-shadow .25s}
+    .card:hover{transform:translateY(-4px);border-color:var(--green);box-shadow:0 14px 40px rgba(0,0,0,.35)}
+    .card h3{margin:6px 0 0;font:700 21px 'Space Grotesk',sans-serif;word-break:break-word}
+    .card p{color:var(--mute);margin:0;flex:1;font-size:15px}
+    .card-top{display:flex;justify-content:space-between;align-items:center;font-size:12px}
+    .tag{padding:2px 10px;border-radius:999px;border:1px solid var(--cyan);color:var(--cyan)}
+    .tag.owner{border-color:var(--green);color:var(--green)}
+    .lang{color:var(--mute)}
+    .links{display:flex;gap:16px;font-size:14px}
+    .links a{color:var(--green);text-decoration:none;cursor:pointer}
+    .links a:hover{text-decoration:underline}
+    .chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:24px 0 0}
+    .contact{text-align:center}
+    .contact .cta{justify-content:center;margin-top:28px}
+    footer{padding:32px;text-align:center;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+    @keyframes pulse{50%{box-shadow:0 0 0 12px rgba(34,197,94,0)}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+    @media (max-width:640px){.nav nav a{display:none}}
+  </style>
+
+  <script is:inline>
+    document.getElementById('lang').addEventListener('click', function () {
+      var l = document.documentElement.lang === 'ar' ? 'en' : 'ar';
+      document.documentElement.lang = l;
+      document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+      localStorage.setItem('lang', l);
+    });
+
+    // Neural-network background (skipped for reduced motion)
+    (function () {
+      var c = document.getElementById('net');
+      if (!c || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var x = c.getContext('2d'), w, h, pts = [], N = 56, dpr = Math.min(devicePixelRatio || 1, 2);
+      function size() {
+        w = c.width = innerWidth * dpr; h = c.height = innerHeight * dpr;
+        pts = Array.from({ length: N }, function () {
+          return { x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .35 * dpr, vy: (Math.random() - .5) * .35 * dpr };
+        });
+      }
+      function tick() {
+        x.clearRect(0, 0, w, h);
+        for (var i = 0; i < N; i++) {
+          var p = pts[i]; p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > w) p.vx *= -1; if (p.y < 0 || p.y > h) p.vy *= -1;
+          for (var j = i + 1; j < N; j++) {
+            var q = pts[j], d = Math.hypot(p.x - q.x, p.y - q.y), m = 170 * dpr;
+            if (d < m) { x.strokeStyle = 'rgba(34,197,94,' + (1 - d / m) * .5 + ')'; x.lineWidth = dpr; x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(q.x, q.y); x.stroke(); }
+          }
+          x.fillStyle = '#22D3EE'; x.beginPath(); x.arc(p.x, p.y, 2 * dpr, 0, 6.3); x.fill();
+        }
+        requestAnimationFrame(tick);
+      }
+      size(); addEventListener('resize', size); tick();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+name: Refresh portfolio
+
+# Rebuilds the site so new / updated repos show up automatically.
+# Requires repo secret VERCEL_DEPLOY_HOOK (Vercel -> Project -> Settings -> Git -> Deploy Hooks).
+# Optional repo secret PORTFOLIO_GH_TOKEN (read-only PAT) to include private repos / org contributions.
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+  repository_dispatch:
+    types: [project-changed]
+  push:
+    branches: [main]
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/fetch-projects.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.PORTFOLIO_GH_TOKEN || github.token }}
+      - name: Trigger Vercel deploy
+        run: curl -fsS -X POST "$HOOK"
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}

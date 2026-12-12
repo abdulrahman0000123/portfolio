@@ -1,0 +1,9 @@
+{
+  "updatedAt": "2026-12-12T00:00:00.000Z",
+  "projects": [
+    { "name": "ChocoCelia", "fullName": "abdulrahman0000123/ChocoCelia", "description": "", "url": "https://github.com/abdulrahman0000123/ChocoCelia", "homepage": "", "language": "TypeScript", "topics": [], "stars": 0, "pushedAt": "2026-10-13", "role": "owner" },
+    { "name": "Sadaqah-Platform", "fullName": "abdulrahman0000123/Sadaqah-Platform", "description": "", "url": "https://github.com/abdulrahman0000123/Sadaqah-Platform", "homepage": "", "language": "JavaScript", "topics": [], "stars": 0, "pushedAt": "2026-02-27", "role": "owner" },
+    { "name": "Meshwar-App", "fullName": "abdulrahman0000123/Meshwar-App", "description": "", "url": "https://github.com/abdulrahman0000123/Meshwar-App", "homepage": "", "language": "Dart", "topics": [], "stars": 0, "pushedAt": "2026-02-10", "role": "owner" },
+    { "name": "E-Commerce-Flask", "fullName": "abdulrahman0000123/E-Commerce-Flask", "description": "", "url": "https://github.com/abdulrahman0000123/E-Commerce-Flask", "homepage": "", "language": "HTML", "topics": [], "stars": 0, "pushedAt": "2025-04-28", "role": "owner" }
+  ]
+}

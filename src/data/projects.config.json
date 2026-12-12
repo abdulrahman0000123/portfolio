@@ -1,0 +1,6 @@
+{
+  "topic": "showcase",
+  "include": ["ChocoCelia", "Sadaqah-Platform", "Meshwar-App", "E-Commerce-Flask"],
+  "exclude": ["abdulrahman0000123", "skills-introduction-to-github", "n8n-mqy8orl3", "n8n-on-Render"],
+  "extra": []
+}
