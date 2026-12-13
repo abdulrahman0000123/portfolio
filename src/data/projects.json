@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T21:47:50.969Z",
+  "updatedAt": "2026-12-13T09:30:15.201Z",
   "projects": [
     {
       "name": "kpi",
@@ -18,17 +18,17 @@
       "language": "",
       "topics": [],
       "stars": 0,
-      "pushedAt": "2026-12-12T13:06:38Z",
+      "pushedAt": "2026-12-13T09:03:52Z",
       "role": "contributor",
       "private": true,
       "count": 4,
       "stack": [
-        "C#",
-        ".NET",
         "TypeScript",
         "JavaScript",
         "React",
-        "Tailwind"
+        "Tailwind",
+        "C#",
+        ".NET"
       ],
       "src": "collab"
     },
