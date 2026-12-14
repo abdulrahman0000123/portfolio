@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T01:38:27.216Z",
+  "updatedAt": "2026-12-14T17:00:11.314Z",
   "projects": [
     {
       "name": "kpi",
@@ -18,7 +18,7 @@
       "language": "",
       "topics": [],
       "stars": 0,
-      "pushedAt": "2026-12-13T11:30:20Z",
+      "pushedAt": "2026-12-14T08:43:54Z",
       "role": "contributor",
       "private": true,
       "count": 4,
@@ -92,6 +92,29 @@
         "JavaScript",
         "Next.js"
       ],
+      "src": "collab"
+    },
+    {
+      "name": "Al-Ru-ya",
+      "fullName": "SamaaAboDiab/Al-Ru-ya",
+      "description": "Al-Ru'ya: Organize children's visits and schedules with calm coordination | الرؤية: تنظيم زيارات الأطفال وجدولهم بهدوء ووضوح",
+      "desc": null,
+      "url": "https://github.com/SamaaAboDiab/Al-Ru-ya",
+      "homepage": "https://al-ruya.vercel.app",
+      "language": "TypeScript",
+      "topics": [
+        "express",
+        "mongodb",
+        "monorepo",
+        "nextjs",
+        "react",
+        "typescript",
+        "zod"
+      ],
+      "stars": 0,
+      "pushedAt": "2026-11-09T02:20:30Z",
+      "role": "contributor",
+      "private": false,
       "src": "collab"
     },
     {
