@@ -1,6 +1,37 @@
 {
-  "updatedAt": "2026-12-14T17:00:11.314Z",
+  "updatedAt": "2026-12-16T17:51:07.019Z",
   "projects": [
+    {
+      "name": "portal",
+      "fullName": "group:portal",
+      "title": {
+        "en": "Authority Web Portal",
+        "ar": "بوابة ويب للهيئة"
+      },
+      "description": "",
+      "desc": {
+        "en": "Web portal frontend and backend for the authority's digital services.",
+        "ar": "بوابة ويب (واجهة وخلفية) للخدمات الرقمية للهيئة."
+      },
+      "url": "",
+      "homepage": "",
+      "language": "",
+      "topics": [],
+      "stars": 0,
+      "pushedAt": "2026-12-16T12:12:27Z",
+      "role": "contributor",
+      "private": true,
+      "count": 3,
+      "stack": [
+        "TypeScript",
+        "JavaScript",
+        "Next.js",
+        "React",
+        "Tailwind",
+        "C#"
+      ],
+      "src": "collab"
+    },
     {
       "name": "kpi",
       "fullName": "group:kpi",
@@ -60,37 +91,6 @@
         "C#",
         "PostgreSQL",
         ".NET"
-      ],
-      "src": "collab"
-    },
-    {
-      "name": "portal",
-      "fullName": "group:portal",
-      "title": {
-        "en": "Authority Web Portal",
-        "ar": "بوابة ويب للهيئة"
-      },
-      "description": "",
-      "desc": {
-        "en": "Web portal frontend and backend for the authority's digital services.",
-        "ar": "بوابة ويب (واجهة وخلفية) للخدمات الرقمية للهيئة."
-      },
-      "url": "",
-      "homepage": "",
-      "language": "",
-      "topics": [],
-      "stars": 0,
-      "pushedAt": "2026-11-22T17:16:14Z",
-      "role": "contributor",
-      "private": true,
-      "count": 3,
-      "stack": [
-        "C#",
-        "T-SQL",
-        "TypeScript",
-        ".NET",
-        "JavaScript",
-        "Next.js"
       ],
       "src": "collab"
     },
