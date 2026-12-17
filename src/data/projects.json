@@ -1,6 +1,37 @@
 {
-  "updatedAt": "2026-12-16T23:51:10.486Z",
+  "updatedAt": "2026-12-17T18:15:08.133Z",
   "projects": [
+    {
+      "name": "kpi",
+      "fullName": "group:kpi",
+      "title": {
+        "en": "Healthcare KPI Dashboard",
+        "ar": "لوحة مؤشرات أداء للمنظومة الصحية"
+      },
+      "description": "",
+      "desc": {
+        "en": "Frontend and backend for a KPI dashboard supporting healthcare accreditation work.",
+        "ar": "واجهة وخلفية لوحة مؤشرات أداء تدعم أعمال الاعتماد الصحي."
+      },
+      "url": "",
+      "homepage": "",
+      "language": "",
+      "topics": [],
+      "stars": 0,
+      "pushedAt": "2026-12-17T17:30:51Z",
+      "role": "contributor",
+      "private": true,
+      "count": 4,
+      "stack": [
+        "TypeScript",
+        "JavaScript",
+        "React",
+        "Tailwind",
+        "C#",
+        ".NET"
+      ],
+      "src": "collab"
+    },
     {
       "name": "portal",
       "fullName": "group:portal",
@@ -29,37 +60,6 @@
         "React",
         "Tailwind",
         "C#"
-      ],
-      "src": "collab"
-    },
-    {
-      "name": "kpi",
-      "fullName": "group:kpi",
-      "title": {
-        "en": "Healthcare KPI Dashboard",
-        "ar": "لوحة مؤشرات أداء للمنظومة الصحية"
-      },
-      "description": "",
-      "desc": {
-        "en": "Frontend and backend for a KPI dashboard supporting healthcare accreditation work.",
-        "ar": "واجهة وخلفية لوحة مؤشرات أداء تدعم أعمال الاعتماد الصحي."
-      },
-      "url": "",
-      "homepage": "",
-      "language": "",
-      "topics": [],
-      "stars": 0,
-      "pushedAt": "2026-12-14T08:43:54Z",
-      "role": "contributor",
-      "private": true,
-      "count": 4,
-      "stack": [
-        "TypeScript",
-        "JavaScript",
-        "React",
-        "Tailwind",
-        "C#",
-        ".NET"
       ],
       "src": "collab"
     },
