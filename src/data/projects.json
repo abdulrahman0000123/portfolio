@@ -1,6 +1,29 @@
 {
-  "updatedAt": "2026-12-17T18:15:08.133Z",
+  "updatedAt": "2026-12-17T22:41:44.579Z",
   "projects": [
+    {
+      "name": "Al-Ru-ya",
+      "fullName": "SamaaAboDiab/Al-Ru-ya",
+      "description": "Al-Ru'ya: Organize children's visits and schedules with calm coordination | الرؤية: تنظيم زيارات الأطفال وجدولهم بهدوء ووضوح",
+      "desc": null,
+      "url": "https://github.com/SamaaAboDiab/Al-Ru-ya",
+      "homepage": "https://al-ruya.vercel.app",
+      "language": "TypeScript",
+      "topics": [
+        "express",
+        "mongodb",
+        "monorepo",
+        "nextjs",
+        "react",
+        "typescript",
+        "zod"
+      ],
+      "stars": 0,
+      "pushedAt": "2026-12-17T22:29:19Z",
+      "role": "contributor",
+      "private": false,
+      "src": "collab"
+    },
     {
       "name": "kpi",
       "fullName": "group:kpi",
@@ -92,29 +115,6 @@
         "PostgreSQL",
         ".NET"
       ],
-      "src": "collab"
-    },
-    {
-      "name": "Al-Ru-ya",
-      "fullName": "SamaaAboDiab/Al-Ru-ya",
-      "description": "Al-Ru'ya: Organize children's visits and schedules with calm coordination | الرؤية: تنظيم زيارات الأطفال وجدولهم بهدوء ووضوح",
-      "desc": null,
-      "url": "https://github.com/SamaaAboDiab/Al-Ru-ya",
-      "homepage": "https://al-ruya.vercel.app",
-      "language": "TypeScript",
-      "topics": [
-        "express",
-        "mongodb",
-        "monorepo",
-        "nextjs",
-        "react",
-        "typescript",
-        "zod"
-      ],
-      "stars": 0,
-      "pushedAt": "2026-11-09T02:20:30Z",
-      "role": "contributor",
-      "private": false,
       "src": "collab"
     },
     {
