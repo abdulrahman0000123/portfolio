@@ -157,8 +157,9 @@
     "Graphic Design"
   ],
   "photo": {
-    "textSide": "left",
-    "position": "70% 25%"
+    "textSide": "right",
+    "position": "0% 30%",
+    "positionSm": "16% 40%"
   },
   "skillLayers": [
     {
