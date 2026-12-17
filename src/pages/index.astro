@@ -9,16 +9,21 @@ import data from '../data/projects.json';
 const { projects, updatedAt } = data;
 const year = new Date().getFullYear();
 
-// Portrait: drop src/assets/me.jpg (and optionally me-cutout.png with a transparent background).
-const photos = import.meta.glob('../assets/me.{jpg,jpeg,png,webp}', { eager: true, import: 'default' });
-const cutouts = import.meta.glob('../assets/me-cutout.{png,webp}', { eager: true, import: 'default' });
-const photoSrc: any = Object.values(photos)[0];
-const cutSrc: any = Object.values(cutouts)[0];
-const photo = photoSrc ? await getImage({ src: photoSrc, width: 2200, format: 'webp', quality: 80 }) : null;
-const photoSm = photoSrc ? await getImage({ src: photoSrc, width: 900, format: 'webp', quality: 78 }) : null;
-const cut = cutSrc ? await getImage({ src: cutSrc, width: 2200, format: 'webp', quality: 82 }) : null;
-const cutSm = cutSrc ? await getImage({ src: cutSrc, width: 900, format: 'webp', quality: 80 }) : null;
-const textSide = profile.photo?.textSide === 'right' ? 'right' : 'left';
+// Portraits: me.jpg / me-cutout.png (Arabic, subject on the left) and me-ltr.jpg / me-ltr-cutout.png (English, subject on the right).
+const assets = import.meta.glob('../assets/me*.{jpg,jpeg,png,webp}', { eager: true, import: 'default' });
+const pick = async (base: string) => {
+  const key = Object.keys(assets).find((k) => k.replace(/^.*\//, '').replace(/\.[a-z]+$/, '') === base);
+  if (!key) return null;
+  const src: any = assets[key];
+  const lg = await getImage({ src, width: 2200, format: 'webp', quality: 80 });
+  const sm = await getImage({ src, width: 900, format: 'webp', quality: 78 });
+  return { src: lg.src, srcset: `${sm.src} 900w, ${lg.src} 2200w` };
+};
+const rtl = { photo: await pick('me'), cut: await pick('me-cutout') };
+const ltrRaw = { photo: await pick('me-ltr'), cut: await pick('me-ltr-cutout') };
+const ltr = ltrRaw.photo ? ltrRaw : rtl; // fall back to one photo for both languages
+const variants = [{ v: 'rtl', ...rtl }, { v: 'ltr', ...ltr }].filter((x) => x.photo);
+const hasPhoto = variants.length > 0;
 
 // Career ruler: first year → now
 const startYear = Math.min(...profile.timeline.map((t) => parseInt(t.period, 10)));
@@ -40,7 +45,6 @@ const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
   <meta name="description" content="AI and Full Stack engineer from Egypt who came up through help desk, IT and system administration." />
   <meta name="theme-color" content="#0E1B22" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  {photo && <link rel="preload" as="image" href={photo.src} imagesrcset={`${photoSm!.src} 900w, ${photo.src} 2200w`} imagesizes="100vw" />}
   <script is:inline>
     (function () {
       var s = localStorage.getItem('lang');
@@ -68,10 +72,10 @@ const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
   <main id="top">
     <!-- HERO: photo → network → cut-out → text -->
-    <section class={`hero text-${textSide} ${photo ? 'has-photo' : 'no-photo'} ${cut ? 'has-cut' : ''}`} style={`--pos:${profile.photo?.position || '70% 25%'};--pos-sm:${profile.photo?.positionSm || profile.photo?.position || '50% 30%'}`}>
-      {photo && <img class="layer photo" src={photo.src} srcset={`${photoSm!.src} 900w, ${photo.src} 2200w`} sizes="100vw" alt="" fetchpriority="high" decoding="async" />}
+    <section class={`hero ${hasPhoto ? 'has-photo' : 'no-photo'}`}>
+      {variants.map((x) => <img class={`layer photo v-${x.v}`} src={x.photo!.src} srcset={x.photo!.srcset} sizes="100vw" alt="" loading="lazy" fetchpriority="high" decoding="async" />)}
       <canvas class="layer net" data-net="hero" aria-hidden="true"></canvas>
-      {cut && <img class="layer cut" src={cut.src} srcset={`${cutSm!.src} 900w, ${cut.src} 2200w`} sizes="100vw" alt="" decoding="async" />}
+      {variants.map((x) => x.cut && <img class={`layer cut v-${x.v}`} src={x.cut.src} srcset={x.cut.srcset} sizes="100vw" alt="" loading="lazy" decoding="async" />)}
       <div class="layer shade" aria-hidden="true"></div>
 
       <div class="hero-copy">
@@ -223,17 +227,18 @@ const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
     /* HERO */
     .hero{position:relative;min-height:100svh;overflow:hidden;isolation:isolate;display:grid;align-items:center;padding:110px var(--pad) 120px;background:var(--ink)}
     .layer{position:absolute;inset:0;width:100%;height:100%}
-    .photo,.cut{object-fit:cover;object-position:var(--pos);filter:saturate(.75) contrast(1.06)}
+    .photo,.cut{object-fit:cover;filter:saturate(.75) contrast(1.06)}
+    .v-rtl{object-position:0% 30%}.v-ltr{object-position:100% 30%}
+    html[lang=en] .v-rtl,html[lang=ar] .v-ltr{display:none}
     .photo{z-index:0}
     .net{z-index:1;pointer-events:none}
     .has-photo .net{mix-blend-mode:screen}
     .cut{z-index:2;pointer-events:none}
     .shade{z-index:3;pointer-events:none}
-    .has-photo.text-left .shade{background:linear-gradient(90deg,rgba(14,27,34,.94) 0%,rgba(14,27,34,.78) 32%,rgba(14,27,34,0) 62%),linear-gradient(0deg,rgba(14,27,34,.9) 0%,rgba(14,27,34,0) 28%)}
-    .has-photo.text-right .shade{background:linear-gradient(270deg,rgba(14,27,34,.94) 0%,rgba(14,27,34,.78) 32%,rgba(14,27,34,0) 62%),linear-gradient(0deg,rgba(14,27,34,.9) 0%,rgba(14,27,34,0) 28%)}
+    html[lang=en] .has-photo .shade{background:linear-gradient(90deg,rgba(14,27,34,.94) 0%,rgba(14,27,34,.78) 32%,rgba(14,27,34,0) 62%),linear-gradient(0deg,rgba(14,27,34,.9) 0%,rgba(14,27,34,0) 28%)}
+    html[lang=ar] .has-photo .shade{background:linear-gradient(270deg,rgba(14,27,34,.94) 0%,rgba(14,27,34,.78) 32%,rgba(14,27,34,0) 62%),linear-gradient(0deg,rgba(14,27,34,.9) 0%,rgba(14,27,34,0) 28%)}
     .hero-copy{position:relative;z-index:4;max-width:min(680px,100%)}
-    .text-right .hero-copy{justify-self:stretch;margin-left:auto;margin-right:0}
-    .text-left .hero-copy{justify-self:stretch;margin-right:auto;margin-left:0}
+    .hero-copy{justify-self:start}
     .name{font-size:clamp(40px,8.6vw,136px);font-weight:800;line-height:.95;letter-spacing:-.035em;color:#fff}
     html[lang=ar] .name{letter-spacing:0;line-height:1.15}
     .title{margin-top:18px;font:500 clamp(18px,1.8vw,24px)/1.3 var(--display);color:var(--copper-hi)}
@@ -361,6 +366,12 @@ const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
     #cur-dot.on-light{background:var(--teal)}
 
     /* RESPONSIVE */
+    /* narrower-than-16:10 desktops: the photo crops in, so the copy column shrinks to stay clear of the face */
+    @media (min-width:761px) and (max-aspect-ratio:16/10){
+      .hero-copy{max-width:44%}
+      .name{font-size:clamp(44px,6.1vw,120px)}
+      .thesis{font-size:clamp(20px,2.1vw,30px)}
+    }
     @media (max-width:980px){
       .live-3 .lead-tile,.live-3 .tile:not(.lead-tile),.live-2 .tile{grid-column:1 / -1}
       .lead-tile .frame{aspect-ratio:16/10;min-height:0}
@@ -374,7 +385,7 @@ const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
       .hero{align-items:end;padding-bottom:110px}
       .has-photo .shade{background:linear-gradient(0deg,rgba(14,27,34,.96) 0%,rgba(14,27,34,.82) 45%,rgba(14,27,34,0) 75%)!important}
       .hero-copy{justify-self:stretch!important}
-      .photo,.cut{object-position:var(--pos-sm)}
+      .v-rtl{object-position:9% 40%}.v-ltr{object-position:65% 40%}
       .js .stage-wrap{display:none}
       .js .steps{grid-column:1 / -1}
       .js .steps.tracking .step:not(.active){opacity:1}

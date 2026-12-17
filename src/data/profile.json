@@ -156,11 +156,6 @@
     "Flutter",
     "Graphic Design"
   ],
-  "photo": {
-    "textSide": "right",
-    "position": "0% 30%",
-    "positionSm": "16% 40%"
-  },
   "skillLayers": [
     {
       "en": "AI & automation",
