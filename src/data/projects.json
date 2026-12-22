@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T03:07:08.840Z",
+  "updatedAt": "2026-12-22T11:08:21.857Z",
   "projects": [
     {
       "name": "equipment",
@@ -42,7 +42,6 @@
       },
       "url": "https://github.com/SamaaAboDiab/Al-Ru-ya",
       "homepage": "https://al-ruya.vercel.app",
-      "embed": false,
       "language": "TypeScript",
       "topics": [
         "express",
@@ -57,6 +56,7 @@
       "pushedAt": "2026-12-21T19:38:20Z",
       "role": "contributor",
       "private": false,
+      "embed": false,
       "src": "collab"
     },
     {
