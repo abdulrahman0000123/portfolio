@@ -27,6 +27,10 @@
     ]
   },
   "overrides": {
+    "Al-Ru-ya": {
+      "embed": false,
+      "desc": { "en": "Organize children's visits and schedules with calm coordination.", "ar": "تنظيم زيارات الأطفال وجدولهم بهدوء ووضوح." }
+    },
     "ChocoCelia": {
       "homepage": "https://choco-celia2.vercel.app",
       "desc": { "en": "Handmade chocolate store with a bilingual storefront and an admin panel for orders.", "ar": "متجر شوكولاتة مصنوعة يدويًا بواجهة ثنائية اللغة ولوحة تحكم للطلبات." }

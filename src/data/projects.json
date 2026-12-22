@@ -36,9 +36,13 @@
       "name": "Al-Ru-ya",
       "fullName": "SamaaAboDiab/Al-Ru-ya",
       "description": "Al-Ru'ya: Organize children's visits and schedules with calm coordination | الرؤية: تنظيم زيارات الأطفال وجدولهم بهدوء ووضوح",
-      "desc": null,
+      "desc": {
+        "en": "Organize children's visits and schedules with calm coordination.",
+        "ar": "تنظيم زيارات الأطفال وجدولهم بهدوء ووضوح."
+      },
       "url": "https://github.com/SamaaAboDiab/Al-Ru-ya",
       "homepage": "https://al-ruya.vercel.app",
+      "embed": false,
       "language": "TypeScript",
       "topics": [
         "express",

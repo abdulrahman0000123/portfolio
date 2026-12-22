@@ -51,6 +51,7 @@ const shape = (r, role) => {
     pushedAt: r.pushed_at,
     role,
     private: priv,
+    ...(o.embed === false ? { embed: false } : {}),
   };
 };
 

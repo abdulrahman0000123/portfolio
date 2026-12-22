@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-22T08:48:00Z",
+  "title": "Design System: Abdulrahman Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "server-ink": {
+        "role": "neutral",
+        "displayName": "Server Ink",
+        "canonical": "#0E1B22",
+        "tonalRamp": ["#060C10", "#0A1419", "#0E1B22", "#162A35", "#24414D", "#496570", "#8FA2AA", "#DCE5E8"]
+      },
+      "server-rack": {
+        "role": "neutral",
+        "displayName": "Server Rack",
+        "canonical": "#14262F",
+        "tonalRamp": ["#081014", "#0E1B22", "#14262F", "#1F3946", "#315464", "#5A7A88", "#9DB4BE", "#E2ECEF"]
+      },
+      "copper-wire": {
+        "role": "primary",
+        "displayName": "Copper Wire",
+        "canonical": "#D9893B",
+        "tonalRamp": ["#3B210B", "#633812", "#8F531D", "#B86F2A", "#D9893B", "#E6A05B", "#F0B476", "#FBE4CC"]
+      },
+      "copper-bright": {
+        "role": "primary",
+        "displayName": "Copper Bright",
+        "canonical": "#F0B476",
+        "tonalRamp": ["#42260D", "#6E4117", "#9C5E24", "#C97E36", "#E39B54", "#F0B476", "#F6CEA3", "#FDF0E0"]
+      },
+      "patch-teal": {
+        "role": "secondary",
+        "displayName": "Patch Teal",
+        "canonical": "#23635E",
+        "tonalRamp": ["#0B211F", "#133734", "#1B4E4A", "#23635E", "#34807A", "#57A39C", "#95CCC7", "#D9EFEA"]
+      },
+      "signal-teal": {
+        "role": "secondary",
+        "displayName": "Signal Teal",
+        "canonical": "#6FC3BB",
+        "tonalRamp": ["#112B29", "#1C4643", "#2A6661", "#3D8A84", "#55AAA3", "#6FC3BB", "#A2DDD7", "#E0F5F3"]
+      },
+      "ward-mint": {
+        "role": "neutral",
+        "displayName": "Ward Mint",
+        "canonical": "#E4ECE8",
+        "tonalRamp": ["#16232A", "#2E3F45", "#4A5A60", "#708286", "#9AABA6", "#B9C8C2", "#D5E0DB", "#E4ECE8"]
+      },
+      "ward-mist": {
+        "role": "neutral",
+        "displayName": "Ward Mist",
+        "canonical": "#D5E0DB",
+        "tonalRamp": ["#16232A", "#2C3B40", "#47575C", "#6A7C7E", "#90A39F", "#B2C2BC", "#D5E0DB", "#ECF2EF"]
+      },
+      "ink-light": {
+        "role": "neutral",
+        "displayName": "Ink Light",
+        "canonical": "#EAF0EE",
+        "tonalRamp": ["#152124", "#2C3D41", "#485C60", "#6B8082", "#93A7A6", "#BCCAC8", "#DCE6E4", "#EAF0EE"]
+      },
+      "rack-steel": {
+        "role": "neutral",
+        "displayName": "Rack Steel",
+        "canonical": "#8FA2AA",
+        "tonalRamp": ["#172227", "#2A3B42", "#425760", "#5F7680", "#7A919B", "#8FA2AA", "#BCC9CF", "#E6ECEF"]
+      },
+      "charcoal-ink": {
+        "role": "neutral",
+        "displayName": "Charcoal Ink",
+        "canonical": "#16232A",
+        "tonalRamp": ["#0A1014", "#16232A", "#243741", "#38505C", "#566F7B", "#8298A2", "#B8C7CE", "#E5ECEF"]
+      },
+      "charcoal-muted": {
+        "role": "neutral",
+        "displayName": "Charcoal Muted",
+        "canonical": "#4A5A60",
+        "tonalRamp": ["#131A1D", "#253034", "#38464B", "#4A5A60", "#687A80", "#8E9FA4", "#BAC6C9", "#E5EAEB"]
+      },
+      "border-dark": {
+        "role": "neutral",
+        "displayName": "Border Dark",
+        "canonical": "#24414D",
+        "tonalRamp": ["#0B151A", "#152730", "#24414D", "#355C6C", "#507B8C", "#799FAD", "#AFC8D2", "#E2EDF1"]
+      },
+      "border-light": {
+        "role": "neutral",
+        "displayName": "Border Light",
+        "canonical": "#B9C8C2",
+        "tonalRamp": ["#1A2421", "#31403B", "#4C5E58", "#6C807A", "#90A49E", "#B9C8C2", "#D6E0DC", "#EEF3F1"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display (Hero Name)", "purpose": "Opening viewport display wordmark opposite the portrait." },
+      "band-title": { "displayName": "Band Title", "purpose": "Section headings for Path, Work, Skills, and Contact." },
+      "thesis": { "displayName": "Thesis", "purpose": "One-sentence hero positioning statement." },
+      "body": { "displayName": "Body", "purpose": "Narrative paragraphs, career notes, and project descriptions with tabular numerals." },
+      "label": { "displayName": "Label & Metadata", "purpose": "Nav links, dates, hostnames, and ledger metadata." }
+    },
+    "shadows": [
+      { "name": "nav-scrolled", "value": "0 8px 24px rgba(0, 0, 0, 0.25)", "purpose": "Separates the fixed solid header from page content once scrolled past the hero." }
+    ],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Primary easing curve for the hero entrance reveal, sticky stage transitions, and button feedback." }
+    ],
+    "breakpoints": [
+      { "name": "desktop-narrow", "value": "(min-width: 761px) and (max-aspect-ratio: 16/10)" },
+      { "name": "tablet", "value": "980px" },
+      { "name": "mobile", "value": "760px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "High-contrast Copper Wire CTA for direct WhatsApp outreach.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#contact\">Message me on WhatsApp</a>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:4px;background:#D9893B;color:#0E1B22;font:600 16px/1 'Readex Pro Variable','Readex Pro',system-ui,sans-serif;text-decoration:none;transition:background .25s cubic-bezier(.16,1,.3,1),transform .25s cubic-bezier(.16,1,.3,1)}.ds-btn-primary:hover{background:#F0B476}.ds-btn-primary:active{transform:translateY(1px)}.ds-btn-primary:focus-visible{outline:2px solid #D9893B;outline-offset:3px}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Quiet secondary hero button directing visitors to live work.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#work\">See the work</a>",
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:4px;background:transparent;border:1px solid rgba(234,240,238,.45);color:#FFFFFF;font:600 16px/1 'Readex Pro Variable','Readex Pro',system-ui,sans-serif;text-decoration:none;transition:border-color .25s,color .25s,transform .25s cubic-bezier(.16,1,.3,1)}.ds-btn-ghost:hover{border-color:#D9893B;color:#F0B476}.ds-btn-ghost:active{transform:translateY(1px)}.ds-btn-ghost:focus-visible{outline:2px solid #D9893B;outline-offset:3px}"
+    },
+    {
+      "name": "Language Toggle",
+      "kind": "button",
+      "refersTo": "lang-toggle",
+      "description": "Bilingual pill switcher toggling English LTR and Arabic RTL.",
+      "html": "<button class=\"ds-lang\" type=\"button\" aria-label=\"Switch language\">عربي</button>",
+      "css": ".ds-lang{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 16px;border-radius:999px;background:transparent;border:1px solid rgba(214,224,221,.35);color:#FFFFFF;font:400 14px/1 'Readex Pro Variable','Readex Pro',system-ui,sans-serif;cursor:pointer;transition:border-color .2s}.ds-lang:hover{border-color:#D9893B}.ds-lang:active{transform:translateY(1px)}.ds-lang:focus-visible{outline:2px solid #D9893B;outline-offset:3px}"
+    },
+    {
+      "name": "Live Project Tile",
+      "kind": "card",
+      "refersTo": "live-tile",
+      "description": "Deployed project tile with architectural preview plate fallback and copper border hover.",
+      "html": "<a class=\"ds-tile\" href=\"#work\"><div class=\"ds-plate\"><div class=\"ds-plate-bar\"><span class=\"ds-plate-dot\"></span><span>al-ruya.vercel.app</span></div><div class=\"ds-plate-body\"><span class=\"ds-plate-title\">Al-Ru-ya</span><ul class=\"ds-plate-tags\"><li>nextjs</li><li>react</li><li>typescript</li></ul></div></div><div class=\"ds-tile-meta\"><h3>Al-Ru-ya</h3><p>Organize children's visits and schedules with calm coordination.</p><span class=\"ds-host\">al-ruya.vercel.app</span></div></a>",
+      "css": ".ds-tile{display:flex;flex-direction:column;max-width:420px;text-decoration:none;background:#14262F;border:1px solid #24414D;border-radius:6px;overflow:hidden;color:#EAF0EE;font-family:'Readex Pro Variable','Readex Pro',system-ui,sans-serif;transition:border-color .3s}.ds-tile:hover{border-color:#D9893B}.ds-tile:focus-visible{outline:2px solid #D9893B;outline-offset:3px}.ds-plate{aspect-ratio:16/10;display:flex;flex-direction:column;background-image:linear-gradient(rgba(217,137,59,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(217,137,59,.07) 1px,transparent 1px),linear-gradient(135deg,#0B161C 0%,#12232C 100%);background-size:32px 32px,32px 32px,100% 100%}.ds-plate-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(234,240,238,.1);background:rgba(14,27,34,.75);font-size:13px;color:#8FA2AA}.ds-plate-dot{width:8px;height:8px;border-radius:50%;background:#6FC3BB}.ds-plate-body{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;padding:20px}.ds-plate-title{font:700 28px/1.1 'Alexandria Variable','Alexandria',system-ui,sans-serif;color:#EAF0EE}.ds-plate-tags{list-style:none;margin:0;padding:0;display:flex;gap:8px}.ds-plate-tags li{padding:4px 10px;border:1px solid rgba(217,137,59,.35);border-radius:4px;font-size:12px;color:#F0B476;background:rgba(14,27,34,.7)}.ds-tile-meta{padding:18px 20px 20px;display:grid;gap:6px}.ds-tile-meta h3{margin:0;font:600 22px/1.2 'Alexandria Variable','Alexandria',system-ui,sans-serif}.ds-tile-meta p{margin:0;color:#B5C3BF;font-size:15px}.ds-host{color:#F0B476;font-size:14px}"
+    },
+    {
+      "name": "Work Ledger Row",
+      "kind": "custom",
+      "refersTo": "live-tile",
+      "description": "Hairline-separated repository or anonymized private group record.",
+      "html": "<div class=\"ds-row\"><h3>Healthcare KPI Dashboard</h3><p class=\"ds-row-desc\">Frontend and backend for a KPI dashboard supporting healthcare accreditation work.</p><ul class=\"ds-row-stack\"><li>TypeScript</li><li>React</li><li>C#</li><li>.NET</li></ul><div class=\"ds-row-link\"><span class=\"ds-private\">4 private repos</span><span class=\"ds-role\">Contributor</span></div></div>",
+      "css": ".ds-row{display:grid;grid-template-columns:4fr 5fr 4fr 2fr;gap:8px 20px;align-items:baseline;padding:22px 16px;background:#0E1B22;color:#EAF0EE;border-top:1px solid #24414D;border-bottom:1px solid #24414D;font-family:'Readex Pro Variable','Readex Pro',system-ui,sans-serif}.ds-row h3{margin:0;font:600 20px/1.35 'Alexandria Variable','Alexandria',system-ui,sans-serif}.ds-row-desc{margin:0;color:#B5C3BF;font-size:15px}.ds-row-stack{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;color:#8FA2AA;font-size:14px}.ds-row-link{display:grid;gap:2px;font-size:14px;justify-items:end;text-align:end}.ds-private{color:#D6E0DD}.ds-role{color:#8FA2AA}"
+    },
+    {
+      "name": "Career Ruler",
+      "kind": "custom",
+      "refersTo": "button-primary",
+      "description": "Edge-to-edge chronological hairline anchoring the hero viewport to the career path.",
+      "html": "<a class=\"ds-ruler\" href=\"#path\" aria-label=\"Career path\"><span class=\"ds-track\"></span><span class=\"ds-mark\" style=\"inset-inline-start:0%\"><i>2017</i></span><span class=\"ds-mark\" style=\"inset-inline-start:55%\"><i>2022</i></span><span class=\"ds-mark ds-now\" style=\"inset-inline-start:100%\"><i>now</i></span></a>",
+      "css": ".ds-ruler{position:relative;display:block;height:44px;padding-top:10px;background:#0E1B22;text-decoration:none;color:#C3D0CC;font-family:'Readex Pro Variable','Readex Pro',system-ui,sans-serif;font-variant-numeric:tabular-nums}.ds-track{position:absolute;inset-inline:0;top:16px;height:1px;background:rgba(234,240,238,.3);transition:background .25s}.ds-ruler:hover .ds-track{background:#D9893B}.ds-ruler:focus-visible{outline:2px solid #D9893B;outline-offset:3px}.ds-mark{position:absolute;top:10px;width:1px;height:13px;background:rgba(234,240,238,.6)}.ds-mark i{position:absolute;top:16px;inset-inline-start:0;translate:-50% 0;font-style:normal;font-size:12px}.ds-now{background:#D9893B;width:2px}.ds-now i{color:#F0B476;translate:-100% 0}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Copper Behind the Portrait",
+    "overview": "This design system translates nine years of infrastructure, hospital systems administration, and applied AI engineering into a calm, architectural web experience. Instead of generic dark-mode developer tropes, every surface draws directly from the real environments behind the work: deep server-room slate, warm copper patch cables, clinical teal indicators, and cool hospital-ward mint for long-form reading.\n\nThe single signature gesture lives in the opening viewport: an interactive copper neural canvas layered physically between the graded portrait and an alpha cut-out of the subject, so the network passes behind the person. Every subsequent section lowers the theatrical volume, alternating dark and light full-bleed bands to give recruiters and clients rapid visual rhythm without clutter. Visual anti-references rejected by this system include round-avatar cards next to headlines, neon-green-on-black templates, monospace eyebrows, gradient text, and uniform equal-height card grids.",
+    "keyCharacteristics": [
+      "Full-bleed alternating dark (`#0E1B22`) and light (`#E4ECE8`) bands across a 12-column grid with zero centered page wrapper.",
+      "True bilingual parity (English LTR and Arabic RTL) where typography, hero photography plates, shades, and career ruler mirror cleanly.",
+      "One authored entrance moment (network weave + display clip-path rise) paired with restraint everywhere else.",
+      "Self-hosted bilingual variable typography (`Alexandria Variable` + `Readex Pro Variable`) with `tabular-nums` replacing monospace costumes."
+    ],
+    "rules": [
+      {
+        "name": "The Two-Accent Split Rule",
+        "body": "Copper Wire (`#D9893B`) leads on Server Ink; Patch Teal (`#23635E`) leads on Ward Mint. Never use Copper as small text on Ward Mint or dark Patch Teal as text on Server Ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The No-Gray-Tint Rule",
+        "body": "Every neutral surface and muted label is tinted with cold slate or mint undertones from the same hue family — pure `#000000`, `#808080`, or warm cream are prohibited.",
+        "section": "colors"
+      },
+      {
+        "name": "The Zero-Monospace Rule",
+        "body": "Monospace fonts are never used as technical decoration; numerical alignment comes from `font-variant-numeric: tabular-nums` inside `Readex Pro Variable`.",
+        "section": "typography"
+      },
+      {
+        "name": "The Arabic Tracking Rule",
+        "body": "Negative letter-spacing (`-0.035em` to `-0.02em`) applies exclusively to Latin display text and resets explicitly to `letter-spacing: 0` with generous line-height (`1.15–1.5`) whenever `html[lang=\"ar\"]` is active.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-Except-Nav Rule",
+        "body": "Structural components rely on hairline dividers and dark/light band alternation — never ambient drop shadows or glowing neon halos.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do alternate Server Ink (`#0E1B22`) and Ward Mint (`#E4ECE8`) across consecutive bands so each section signals a clear narrative shift.",
+      "Do isolate Latin technical names, URLs, and brand handles with `direction: ltr; unicode-bidi: isolate` inside Arabic RTL layouts.",
+      "Do maintain at least `44px × 44px` interactive touch targets across header controls, social links, ledger links, and hero CTAs.",
+      "Do use `loading=\"eager\"` with `fetchpriority=\"high\"` on above-the-fold hero photography and provide `.frame-plate` or static `public/shots/` previews for live sites that restrict iframe embedding.",
+      "Do keep all data strictly grounded in `src/data/profile.json` and `src/data/projects.json`, preserving private repository anonymization."
+    ],
+    "donts": [
+      "Don't add monospace fonts, uppercase eyebrows/kickers above headings, or gradient-filled display text.",
+      "Don't place a circular avatar beside hero copy or wrap the page in a centered `max-width` box that breaks the full-bleed grid.",
+      "Don't apply scroll-reveal fade-up animations, 3D tilt, or magnetic hover transforms across sections or cards; reserve motion for the hero entrance, neural canvas, and sticky path stage.",
+      "Don't use raw `#000000`, neon green (`#22C55E`), or un-tinted grays anywhere in the interface.",
+      "Don't allow English display headings to exceed `6rem` (`96px`) or overlap the portrait subject on `1024px–1440px` viewports."
+    ]
+  }
+}

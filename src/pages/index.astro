@@ -1,4 +1,6 @@
 ---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import '@fontsource-variable/alexandria';
 import '@fontsource-variable/readex-pro';
 import { getImage } from 'astro:assets';
@@ -32,7 +34,13 @@ const marks = [...new Set(profile.timeline.map((t) => parseInt(t.period, 10)))].
 const pos = (y: number) => `${((y - startYear) / span) * 100}%`;
 
 // Work: live projects are shown running; everything else goes to the ledger
-const live = projects.filter((p: any) => p.homepage);
+const shotFor = (name: string) => {
+  for (const ext of ['webp', 'png', 'jpg']) {
+    if (existsSync(join(process.cwd(), 'public', 'shots', `${name}.${ext}`))) return `/shots/${name}.${ext}`;
+  }
+  return null;
+};
+const live = projects.filter((p: any) => p.homepage).map((p: any) => ({ ...p, shot: shotFor(p.name) }));
 const ledger = projects.filter((p: any) => !p.homepage);
 const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
 ---
@@ -73,9 +81,9 @@ const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
   <main id="top">
     <!-- HERO: photo → network → cut-out → text -->
     <section class={`hero ${hasPhoto ? 'has-photo' : 'no-photo'}`}>
-      {variants.map((x) => <img class={`layer photo v-${x.v}`} src={x.photo!.src} srcset={x.photo!.srcset} sizes="100vw" alt="" loading="lazy" fetchpriority="high" decoding="async" />)}
+      {variants.map((x) => <img class={`layer photo v-${x.v}`} src={x.photo!.src} srcset={x.photo!.srcset} sizes="100vw" alt="" loading="eager" fetchpriority="high" decoding="async" />)}
       <canvas class="layer net" data-net="hero" aria-hidden="true"></canvas>
-      {variants.map((x) => x.cut && <img class={`layer cut v-${x.v}`} src={x.cut.src} srcset={x.cut.srcset} sizes="100vw" alt="" loading="lazy" decoding="async" />)}
+      {variants.map((x) => x.cut && <img class={`layer cut v-${x.v}`} src={x.cut.src} srcset={x.cut.srcset} sizes="100vw" alt="" loading="eager" decoding="async" />)}
       <div class="layer shade" aria-hidden="true"></div>
 
       <div class="hero-copy">
@@ -131,16 +139,30 @@ const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
       </div>
 
       {live.length > 0 && (
-        <div class={`live live-${Math.min(live.length, 3)}`}>
+        <div class={`live live-${Math.min(live.length, 4)}`}>
           {live.map((p: any, i: number) => (
             <a class={`tile ${i === 0 ? 'lead-tile' : ''}`} href={p.homepage} rel="noopener">
               <div class="frame">
-                <iframe src={p.homepage} title={`${p.name} live preview`} loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe>
+                {p.shot ? (
+                  <img class="frame-shot" src={p.shot} alt={`${p.name} live preview`} loading="lazy" decoding="async" />
+                ) : p.embed === false ? (
+                  <div class="frame-plate" aria-hidden="true">
+                    <span class="plate-bar"><i class="plate-dot"></i><span>{host(p.homepage)}</span></span>
+                    <div class="plate-body">
+                      <span class="plate-title">{p.name}</span>
+                      {(p.topics?.length || p.language) && (
+                        <ul class="plate-tags">{(p.topics?.length ? p.topics.slice(0, 6) : [p.language]).map((t: string) => <li>{t}</li>)}</ul>
+                      )}
+                    </div>
+                  </div>
+                ) : (
+                  <iframe src={p.homepage} title={`${p.name} live preview`} loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe>
+                )}
                 <span class="frame-cover" aria-hidden="true"></span>
               </div>
               <div class="tile-meta">
                 <h3>{p.title ? <Bi en={p.title.en} ar={p.title.ar} /> : p.name}</h3>
-                {p.desc && <p><Bi en={p.desc.en} ar={p.desc.ar} /></p>}
+                {(p.desc || p.description) && <p>{p.desc ? <Bi en={p.desc.en} ar={p.desc.ar} /> : p.description}</p>}
                 <span class="host">{host(p.homepage)}</span>
               </div>
             </a>
@@ -215,13 +237,13 @@ const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
     p{margin:0}
 
     /* NAV */
-    .nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:16px var(--pad);transition:background .35s var(--ease),box-shadow .35s}
+    .nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:10px var(--pad);transition:background .35s var(--ease),box-shadow .35s}
     .nav.scrolled{background:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.25)}
-    .brand{display:flex;gap:10px;align-items:center;color:var(--copper);font:600 17px var(--display);text-decoration:none;direction:ltr}
+    .brand{display:inline-flex;gap:10px;align-items:center;min-height:44px;color:var(--copper);font:600 17px var(--display);text-decoration:none;direction:ltr}
     .nav nav{display:flex;gap:26px;align-items:center}
-    .nav nav a{text-decoration:none;color:#D6E0DD;font-size:15px;text-underline-offset:6px}
+    .nav nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:#D6E0DD;font-size:15px;text-underline-offset:6px}
     .nav nav a:hover{color:#fff;text-decoration:underline;text-decoration-color:var(--copper)}
-    #lang{background:transparent;border:1px solid rgba(214,224,221,.35);color:#fff;padding:5px 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
+    #lang{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;background:transparent;border:1px solid rgba(214,224,221,.35);color:#fff;padding:0 16px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
     #lang:hover{border-color:var(--copper)}
 
     /* HERO */
@@ -239,7 +261,7 @@ const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
     html[lang=ar] .has-photo .shade{background:linear-gradient(270deg,rgba(14,27,34,.94) 0%,rgba(14,27,34,.78) 32%,rgba(14,27,34,0) 62%),linear-gradient(0deg,rgba(14,27,34,.9) 0%,rgba(14,27,34,0) 28%)}
     .hero-copy{position:relative;z-index:4;max-width:min(680px,100%)}
     .hero-copy{justify-self:start}
-    .name{font-size:clamp(40px,8.6vw,136px);font-weight:800;line-height:.95;letter-spacing:-.035em;color:#fff}
+    .name{font-size:clamp(40px,7.2vw,96px);font-weight:800;line-height:.96;letter-spacing:-.035em;color:#fff}
     html[lang=ar] .name{letter-spacing:0;line-height:1.15}
     .title{margin-top:18px;font:500 clamp(18px,1.8vw,24px)/1.3 var(--display);color:var(--copper-hi)}
     .thesis{margin-top:26px;font:600 clamp(22px,2.4vw,34px)/1.3 var(--display);color:#fff;max-width:22ch}
@@ -253,9 +275,9 @@ const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
     .btn.ghost:hover{border-color:var(--copper);color:var(--copper-hi)}
     .btn:active{transform:translateY(1px)}
 
-    .ruler{position:absolute;z-index:4;inset-inline:var(--pad);bottom:34px;height:30px;display:block;text-decoration:none;color:#C3D0CC}
-    .ruler .track{position:absolute;inset-inline:0;top:6px;height:1px;background:rgba(234,240,238,.3)}
-    .ruler .mark{position:absolute;top:0;width:1px;height:13px;background:rgba(234,240,238,.6)}
+    .ruler{position:absolute;z-index:4;inset-inline:var(--pad);bottom:20px;height:44px;padding-top:10px;display:block;text-decoration:none;color:#C3D0CC}
+    .ruler .track{position:absolute;inset-inline:0;top:16px;height:1px;background:rgba(234,240,238,.3)}
+    .ruler .mark{position:absolute;top:10px;width:1px;height:13px;background:rgba(234,240,238,.6)}
     .ruler .mark i{position:absolute;top:16px;inset-inline-start:0;translate:-50% 0;font-style:normal;font-size:12px;white-space:nowrap}
     html[dir=rtl] .ruler .mark i{translate:50% 0}
     .ruler .mark.now{background:var(--copper);height:13px;width:2px}
@@ -300,13 +322,24 @@ const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
     .live-2 .tile{grid-column:span 6}
     .live-3 .lead-tile{grid-column:1 / span 8;grid-row:span 2}
     .live-3 .tile:not(.lead-tile){grid-column:9 / -1}
+    .live-4 .tile:nth-child(4n+1),.live-4 .tile:nth-child(4n+4){grid-column:span 7}
+    .live-4 .tile:nth-child(4n+2),.live-4 .tile:nth-child(4n+3){grid-column:span 5}
+    .live-4 .tile:last-child:nth-child(odd){grid-column:1 / -1}
     .tile{position:relative;display:flex;flex-direction:column;text-decoration:none;background:var(--ink-2);border:1px solid #24414D;border-radius:6px;overflow:hidden;isolation:isolate;transition:border-color .3s}
     .tile:hover{border-color:var(--copper)}
     .tile::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(217,137,59,.14),transparent 70%)}
     .tile:hover::after{opacity:1}
     .frame{position:relative;aspect-ratio:16/10;overflow:hidden;direction:ltr;background:#0A151B;flex:1 1 auto;min-height:0}
-    .lead-tile .frame{aspect-ratio:auto;min-height:340px}
+    .live-3 .lead-tile .frame{aspect-ratio:auto;min-height:340px}
+    .frame-shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center}
     .frame iframe{position:absolute;top:0;left:0;width:200%;height:200%;transform:scale(.5);transform-origin:0 0;border:0;pointer-events:none;background:#fff}
+    .frame-plate{position:absolute;inset:0;display:flex;flex-direction:column;background:radial-gradient(circle at 80% 25%,rgba(217,137,59,.18),transparent 55%),linear-gradient(135deg,#0B161C 0%,#12232C 100%);background-image:linear-gradient(rgba(217,137,59,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(217,137,59,.07) 1px,transparent 1px),radial-gradient(circle at 80% 25%,rgba(217,137,59,.16),transparent 58%),linear-gradient(135deg,#0B161C 0%,#12232C 100%);background-size:32px 32px,32px 32px,100% 100%,100% 100%}
+    .plate-bar{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid rgba(234,240,238,.1);background:rgba(14,27,34,.75);font-size:13px;color:var(--steel)}
+    .plate-dot{width:8px;height:8px;border-radius:50%;background:var(--teal-hi);flex:0 0 auto}
+    .plate-body{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding:24px}
+    .plate-title{font:700 clamp(26px,3vw,42px)/1.08 var(--display);letter-spacing:-.025em;color:#EAF0EE}
+    .plate-tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+    .plate-tags li{padding:4px 10px;border:1px solid rgba(217,137,59,.35);border-radius:4px;font-size:12px;color:var(--copper-hi);background:rgba(14,27,34,.7)}
     .frame-cover{position:absolute;inset:0}
     .tile-meta{padding:18px 20px 20px;display:grid;gap:6px}
     .tile-meta h3{font-size:clamp(20px,1.7vw,26px);font-weight:600}
@@ -321,7 +354,7 @@ const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
     .row-stack{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--steel);font-size:14px}
     .row-stack li{direction:ltr;unicode-bidi:isolate}
     .row-link{display:grid;gap:2px;font-size:14px;justify-items:end;text-align:end}
-    .row-link a{color:var(--copper-hi);text-underline-offset:4px}
+    .row-link a{display:inline-flex;align-items:center;min-height:44px;color:var(--copper-hi);text-underline-offset:4px}
     .private{color:#D6E0DD}
     .role{color:var(--steel)}
 
@@ -341,8 +374,8 @@ const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
     .big-link{display:inline-block;margin-top:28px;font:800 clamp(40px,8.6vw,140px)/1 var(--display);letter-spacing:-.04em;color:var(--copper);text-decoration:none;text-wrap:balance;max-width:14ch;transition:color .3s}
     html[lang=ar] .big-link{letter-spacing:0;line-height:1.2}
     .big-link:hover{color:var(--copper-hi);text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:12px}
-    .socials{list-style:none;display:flex;flex-wrap:wrap;gap:12px 36px;margin:44px 0 0;padding:0;font-size:18px}
-    .socials a{text-underline-offset:6px;text-decoration-color:var(--copper)}
+    .socials{list-style:none;display:flex;flex-wrap:wrap;gap:8px 32px;margin:36px 0 0;padding:0;font-size:18px}
+    .socials a{display:inline-flex;align-items:center;min-height:44px;padding:6px 2px;text-underline-offset:6px;text-decoration-color:var(--copper)}
     .socials a:hover{color:var(--copper-hi)}
     footer{padding:28px var(--pad);color:var(--steel);font-size:14px;border-top:1px solid #24414D;background:var(--ink)}
 
@@ -369,12 +402,13 @@ const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
     /* narrower-than-16:10 desktops: the photo crops in, so the copy column shrinks to stay clear of the face */
     @media (min-width:761px) and (max-aspect-ratio:16/10){
       .hero-copy{max-width:44%}
-      .name{font-size:clamp(44px,6.1vw,120px)}
+      .name{font-size:clamp(34px,4.7vw,88px)}
+      html[lang=ar] .name{font-size:clamp(40px,5.8vw,96px)}
       .thesis{font-size:clamp(20px,2.1vw,30px)}
     }
     @media (max-width:980px){
-      .live-3 .lead-tile,.live-3 .tile:not(.lead-tile),.live-2 .tile{grid-column:1 / -1}
-      .lead-tile .frame{aspect-ratio:16/10;min-height:0}
+      .live-3 .lead-tile,.live-3 .tile:not(.lead-tile),.live-2 .tile,.live-4 .tile:nth-child(n){grid-column:1 / -1}
+      .live-3 .lead-tile .frame{aspect-ratio:16/10;min-height:0}
       .row{grid-template-columns:1fr 1fr}
       .row-desc{grid-column:1 / -1;grid-row:2}
       .layer-row{grid-template-columns:1fr 3fr}
