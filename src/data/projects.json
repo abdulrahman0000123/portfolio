@@ -1,6 +1,21 @@
 {
-  "updatedAt": "2026-12-22T11:08:21.857Z",
+  "updatedAt": "2026-12-27T14:17:31.631Z",
   "projects": [
+    {
+      "name": "aman",
+      "fullName": "tr-ahmed/aman",
+      "description": "",
+      "desc": null,
+      "url": "https://github.com/tr-ahmed/aman",
+      "homepage": "https://aman-his.vercel.app",
+      "language": "TypeScript",
+      "topics": [],
+      "stars": 0,
+      "pushedAt": "2026-12-27T11:25:33Z",
+      "role": "contributor",
+      "private": false,
+      "src": "collab"
+    },
     {
       "name": "equipment",
       "fullName": "group:equipment",
