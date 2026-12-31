@@ -1,6 +1,21 @@
 {
-  "updatedAt": "2026-12-29T16:22:42.792Z",
+  "updatedAt": "2026-12-31T00:55:42.455Z",
   "projects": [
+    {
+      "name": "aman",
+      "fullName": "tr-ahmed/aman",
+      "description": "",
+      "desc": null,
+      "url": "https://github.com/tr-ahmed/aman",
+      "homepage": "https://aman-his.vercel.app",
+      "language": "TypeScript",
+      "topics": [],
+      "stars": 0,
+      "pushedAt": "2026-12-30T21:54:34Z",
+      "role": "contributor",
+      "private": false,
+      "src": "collab"
+    },
     {
       "name": "kpi",
       "fullName": "group:kpi",
@@ -30,21 +45,6 @@
         "C#",
         ".NET"
       ],
-      "src": "collab"
-    },
-    {
-      "name": "aman",
-      "fullName": "tr-ahmed/aman",
-      "description": "",
-      "desc": null,
-      "url": "https://github.com/tr-ahmed/aman",
-      "homepage": "https://aman-his.vercel.app",
-      "language": "TypeScript",
-      "topics": [],
-      "stars": 0,
-      "pushedAt": "2026-12-27T11:25:33Z",
-      "role": "contributor",
-      "private": false,
       "src": "collab"
     },
     {
